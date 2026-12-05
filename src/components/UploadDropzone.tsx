@@ -27,7 +27,7 @@ export function UploadDropzone({ t, mode, onFilesSelected }: UploadDropzoneProps
   };
 
   return (
-    <div className="flex-1 flex items-center justify-center p-4 sm:p-8 overflow-auto">
+    <div className="flex-1 flex items-center justify-center p-4 sm:p-8 overflow-auto bg-[#161618]">
       <div
         id="upload-dropzone"
         onDragOver={(e) => {
@@ -43,8 +43,8 @@ export function UploadDropzone({ t, mode, onFilesSelected }: UploadDropzoneProps
         onClick={() => inputRef.current?.click()}
         className={`w-full max-w-xl rounded-xl border-2 border-dashed p-8 sm:p-12 text-center cursor-pointer transition-all ${
           isDragging
-            ? 'border-sky-400 bg-sky-500/10 scale-[1.01]'
-            : 'border-[#2f3644] bg-[#15181f] hover:border-slate-500 hover:bg-[#191d25]'
+            ? 'border-[#5eb5ab] bg-[#4fa69c]/10 scale-[1.01]'
+            : 'border-[#33333b] bg-[#1b1b1f] hover:border-[#4b4b56] hover:bg-[#1f1f24]'
         }`}
       >
         <input
@@ -60,27 +60,27 @@ export function UploadDropzone({ t, mode, onFilesSelected }: UploadDropzoneProps
           }}
         />
 
-        <div className="mx-auto w-14 h-14 rounded-xl bg-[#1f2530] border border-[#313847] flex items-center justify-center mb-5">
+        <div className="mx-auto w-14 h-14 rounded-xl bg-[#242429] border border-[#35353d] flex items-center justify-center mb-5">
           {mode === 'sheet' ? (
-            <FileImage className="w-7 h-7 text-sky-400" />
+            <FileImage className="w-7 h-7 text-[#6ec2b7]" />
           ) : (
-            <Upload className="w-7 h-7 text-sky-400" />
+            <Upload className="w-7 h-7 text-[#6ec2b7]" />
           )}
         </div>
 
-        <h2 className="text-lg font-semibold text-slate-100 mb-2">
+        <h2 className="text-lg font-semibold text-[#e6e6ea] mb-2">
           {mode === 'sheet' ? t.uploadTitleSheet : t.uploadTitleMulti}
         </h2>
-        <p className="text-sm text-slate-400 max-w-md mx-auto mb-6 leading-relaxed">
+        <p className="text-sm text-[#9898a2] max-w-md mx-auto mb-6 leading-relaxed">
           {mode === 'sheet' ? t.uploadSubtitleSheet : t.uploadSubtitleMulti}
         </p>
 
-        <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm shadow-sm transition">
+        <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#4fa69c] hover:bg-[#5fb6ac] text-[#0c1816] font-semibold text-sm shadow-sm transition">
           <Upload className="w-4 h-4" />
           {t.uploadButton}
         </span>
 
-        <p className="mt-6 text-[11px] text-slate-500 font-medium">{t.dropzoneHint}</p>
+        <p className="mt-6 text-[11px] text-[#72727c] font-medium">{t.dropzoneHint}</p>
       </div>
     </div>
   );
@@ -108,20 +108,20 @@ export function HighResWarningModal({
       aria-modal="true"
       aria-labelledby="highres-modal-title"
     >
-      <div className="w-full max-w-lg rounded-xl border border-[#323946] bg-[#161a22] shadow-2xl overflow-hidden">
-        <div className="px-5 py-4 border-b border-[#262b35] flex items-center justify-between gap-3">
+      <div className="w-full max-w-lg rounded-xl border border-[#35353d] bg-[#1e1e23] shadow-2xl overflow-hidden">
+        <div className="px-5 py-4 border-b border-[#2b2b32] flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-400/30 flex items-center justify-center shrink-0">
-              <AlertTriangle className="w-4 h-4 text-amber-400" />
+              <AlertTriangle className="w-4 h-4 text-amber-300" />
             </div>
-            <h3 id="highres-modal-title" className="text-sm font-semibold text-slate-100">
+            <h3 id="highres-modal-title" className="text-sm font-semibold text-[#e6e6ea]">
               {t.highResTitle}
             </h3>
           </div>
           <button
             type="button"
             onClick={onCancel}
-            className="w-8 h-8 rounded-md text-slate-400 hover:text-slate-100 hover:bg-[#232834] flex items-center justify-center"
+            className="w-8 h-8 rounded-md text-[#9898a2] hover:text-[#e6e6ea] hover:bg-[#2a2a31] flex items-center justify-center"
             aria-label={t.cancel}
           >
             <X className="w-4 h-4" />
@@ -129,15 +129,15 @@ export function HighResWarningModal({
         </div>
 
         <div className="p-5 space-y-4">
-          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">{t.highResDesc}</p>
+          <p className="text-xs sm:text-sm text-[#c4c4cc] leading-relaxed">{t.highResDesc}</p>
 
-          <div className="max-h-36 overflow-y-auto rounded-lg border border-[#262b35] bg-[#101319] divide-y divide-[#1f242e]">
+          <div className="max-h-36 overflow-y-auto rounded-lg border border-[#2b2b32] bg-[#141417] divide-y divide-[#232329]">
             {payload.oversizedFiles.map((item) => (
               <div
                 key={item.name}
                 className="px-3 py-2 flex items-center justify-between gap-3 text-xs"
               >
-                <span className="truncate text-slate-200 font-medium">{item.name}</span>
+                <span className="truncate text-[#dcdce0] font-medium">{item.name}</span>
                 <span className="font-mono-num text-amber-300 shrink-0">
                   {item.width}×{item.height} ({item.megapixels.toFixed(1)} MP)
                 </span>
@@ -150,10 +150,10 @@ export function HighResWarningModal({
               type="button"
               id="btn-highres-half"
               onClick={() => onSelectStrategy('half')}
-              className="w-full py-2.5 px-4 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-xs sm:text-sm transition text-left flex items-center justify-between"
+              className="w-full py-2.5 px-4 rounded-lg bg-[#4fa69c] hover:bg-[#5fb6ac] text-[#0c1816] font-semibold text-xs sm:text-sm transition text-left flex items-center justify-between cursor-pointer"
             >
               <span>{t.highResScaleHalf}</span>
-              <span className="font-mono-num text-[11px] bg-slate-950/15 px-1.5 py-0.5 rounded">
+              <span className="font-mono-num text-[11px] bg-black/15 px-1.5 py-0.5 rounded">
                 0.5×
               </span>
             </button>
@@ -162,17 +162,17 @@ export function HighResWarningModal({
               type="button"
               id="btn-highres-fit"
               onClick={() => onSelectStrategy('fit4096')}
-              className="w-full py-2.5 px-4 rounded-lg border border-[#333b49] bg-[#1e232d] hover:bg-[#272d3a] text-slate-100 font-medium text-xs sm:text-sm transition text-left flex items-center justify-between"
+              className="w-full py-2.5 px-4 rounded-lg border border-[#35353d] bg-[#25252b] hover:bg-[#2e2e35] text-[#e2e2e6] font-medium text-xs sm:text-sm transition text-left flex items-center justify-between cursor-pointer"
             >
               <span>{t.highResFit4096}</span>
-              <span className="font-mono-num text-[11px] text-slate-400">≤ 4096px</span>
+              <span className="font-mono-num text-[11px] text-[#9898a2]">≤ 4096px</span>
             </button>
 
             <button
               type="button"
               id="btn-highres-full"
               onClick={() => onSelectStrategy('full')}
-              className="w-full py-2.5 px-4 rounded-lg border border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20 text-amber-200 font-medium text-xs sm:text-sm transition text-left flex items-center justify-between"
+              className="w-full py-2.5 px-4 rounded-lg border border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20 text-amber-200 font-medium text-xs sm:text-sm transition text-left flex items-center justify-between cursor-pointer"
             >
               <span>{t.highResKeepFull}</span>
               <span className="font-mono-num text-[11px] text-amber-300">100%</span>

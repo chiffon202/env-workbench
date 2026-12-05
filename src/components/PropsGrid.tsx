@@ -29,24 +29,24 @@ export function PropsGrid({
     background === 'checker'
       ? 'bg-checker-sm'
       : background === 'dark'
-        ? 'bg-[#0b0d11]'
-        : 'bg-[#e6e9ef]';
+        ? 'bg-[#111113]'
+        : 'bg-[#e6e6e8]';
 
   if (propsList.length === 0) {
     return (
-      <div className="w-full md:w-[310px] xl:w-[340px] shrink-0 border-b md:border-b-0 md:border-r border-[#262b35] bg-[#12151b] p-6 flex flex-col items-center justify-center text-center">
-        <p className="text-sm font-medium text-slate-300">{t.noPropsDetected}</p>
-        <p className="text-xs text-slate-500 mt-1">{t.noPropsHint}</p>
+      <div className="w-full md:w-[310px] xl:w-[340px] shrink-0 border-b md:border-b-0 md:border-r border-[#2b2b31] bg-[#18181c] p-6 flex flex-col items-center justify-center text-center">
+        <p className="text-sm font-medium text-[#dcdce0]">{t.noPropsDetected}</p>
+        <p className="text-xs text-[#787882] mt-1">{t.noPropsHint}</p>
       </div>
     );
   }
 
   return (
-    <div className="w-full md:w-[310px] xl:w-[340px] shrink-0 max-h-[38vh] md:max-h-none border-b md:border-b-0 md:border-r border-[#262b35] bg-[#12151b] flex flex-col min-h-0">
-      <div className="px-3 py-2 border-b border-[#222732] flex items-center justify-between text-xs shrink-0">
-        <span className="font-semibold text-slate-300">
+    <div className="w-full md:w-[310px] xl:w-[340px] shrink-0 max-h-[38vh] md:max-h-none border-b md:border-b-0 md:border-r border-[#2b2b31] bg-[#18181c] flex flex-col min-h-0">
+      <div className="px-3 py-2 border-b border-[#26262c] flex items-center justify-between text-xs shrink-0">
+        <span className="font-semibold text-[#c8c8d0]">
           {t.propsCount}{' '}
-          <span className="font-mono-num text-sky-400">({propsList.length})</span>
+          <span className="font-mono-num text-[#7fd1c7]">({propsList.length})</span>
         </span>
       </div>
 
@@ -60,8 +60,8 @@ export function PropsGrid({
               onClick={() => onSelect(prop.id)}
               className={`group rounded-lg border transition flex flex-col overflow-hidden cursor-pointer ${
                 isSelected
-                  ? 'border-sky-400 bg-[#1a2230] ring-1 ring-sky-400/40'
-                  : 'border-[#262b35] bg-[#171b23] hover:border-[#3a4354]'
+                  ? 'border-[#55ab9f] bg-[#242929]'
+                  : 'border-[#2c2c33] bg-[#1e1e23] hover:border-[#40404a]'
               }`}
             >
               {/* Thumbnail */}
@@ -76,14 +76,14 @@ export function PropsGrid({
                 />
 
                 {/* Index chip */}
-                <span className="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-black/70 text-[10px] font-mono-num text-slate-200">
+                <span className="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-black/65 text-[10px] font-mono-num text-[#e2e2e6]">
                   #{idx + 1}
                 </span>
 
                 {/* Overflow badge */}
                 {prop.metrics.isOverflowing && (
                   <span
-                    className="absolute top-1 right-1 px-1.5 py-0.5 rounded bg-amber-500 text-slate-950 text-[10px] font-bold inline-flex items-center gap-0.5"
+                    className="absolute top-1 right-1 px-1.5 py-0.5 rounded bg-amber-400 text-[#1c1608] text-[10px] font-bold inline-flex items-center gap-0.5"
                     title={t.overflowWarning}
                   >
                     <AlertTriangle className="w-2.5 h-2.5" />
@@ -99,7 +99,7 @@ export function PropsGrid({
                       e.stopPropagation();
                       onDownloadSingle(prop);
                     }}
-                    className="w-6 h-6 rounded bg-slate-900/85 hover:bg-sky-500 text-slate-200 hover:text-slate-950 flex items-center justify-center transition cursor-pointer"
+                    className="w-6 h-6 rounded bg-[#1a1a1f]/90 hover:bg-[#55ab9f] text-[#dcdce0] hover:text-[#0c1816] flex items-center justify-center transition cursor-pointer"
                     title={t.downloadPng}
                     aria-label={t.downloadPng}
                   >
@@ -111,7 +111,7 @@ export function PropsGrid({
                       e.stopPropagation();
                       onDelete(prop.id);
                     }}
-                    className="w-6 h-6 rounded bg-slate-900/85 hover:bg-rose-500 text-slate-200 hover:text-white flex items-center justify-center transition cursor-pointer"
+                    className="w-6 h-6 rounded bg-[#1a1a1f]/90 hover:bg-rose-500 text-[#dcdce0] hover:text-white flex items-center justify-center transition cursor-pointer"
                     title={t.deleteProp}
                     aria-label={t.deleteProp}
                   >
@@ -121,7 +121,7 @@ export function PropsGrid({
               </div>
 
               {/* Name & Dimensions */}
-              <div className="p-2 space-y-1 bg-[#151921] border-t border-[#222732]">
+              <div className="p-2 space-y-1 bg-[#1b1b20] border-t border-[#28282f]">
                 <div
                   className="flex items-center gap-1"
                   onClick={(e) => e.stopPropagation()}
@@ -132,7 +132,7 @@ export function PropsGrid({
                     onChange={(e) => onRename(prop.id, e.target.value)}
                     placeholder={t.renamePlaceholder}
                     aria-label={`Rename ${prop.displayName}`}
-                    className="w-full min-w-0 bg-[#0e1116] border border-[#2a313e] focus:border-sky-400 rounded px-1.5 py-0.5 text-[11px] font-mono-num text-slate-100 focus:outline-none"
+                    className="w-full min-w-0 bg-[#141416] border border-[#303038] focus:border-[#55ab9f] rounded px-1.5 py-0.5 text-[11px] font-mono-num text-[#e2e2e6] focus:outline-none"
                   />
                   {prop.isCustomName && (
                     <button
@@ -147,7 +147,7 @@ export function PropsGrid({
                   )}
                   {!prop.isCustomName && (
                     <span
-                      className="w-5 h-5 text-slate-600 flex items-center justify-center shrink-0"
+                      className="w-5 h-5 text-[#585862] flex items-center justify-center shrink-0"
                       title="Pattern-controlled"
                     >
                       <Unlock className="w-3 h-3" />
@@ -155,12 +155,12 @@ export function PropsGrid({
                   )}
                 </div>
 
-                <div className="flex items-center justify-between text-[10px] font-mono-num text-slate-400">
+                <div className="flex items-center justify-between text-[10px] font-mono-num text-[#8e8e98]">
                   <span>
                     {prop.metrics.outputWidth}×{prop.metrics.outputHeight}
                   </span>
                   {prop.metrics.outputWidth % 4 === 0 && prop.metrics.outputHeight % 4 === 0 && (
-                    <span className="text-emerald-400/90">÷4</span>
+                    <span className="text-[#6cc494]">÷4</span>
                   )}
                 </div>
               </div>

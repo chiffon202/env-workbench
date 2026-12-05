@@ -43,7 +43,6 @@ export function SheetOverlayView({
   const activeBoxes = useMemo(() => boxes.filter((b) => !b.deleted), [boxes]);
   const deletedCount = boxes.length - activeBoxes.length;
 
-  // Keep selectedIds pruned to existing active boxes
   const validSelected = useMemo(() => {
     const activeSet = new Set(activeBoxes.map((b) => b.id));
     const next = new Set<string>();
@@ -81,18 +80,18 @@ export function SheetOverlayView({
     background === 'checker'
       ? 'bg-checker'
       : background === 'dark'
-        ? 'bg-[#0b0d11]'
-        : 'bg-[#e6e9ef]';
+        ? 'bg-[#111113]'
+        : 'bg-[#e6e6e8]';
 
   const strokeScale = Math.max(1, Math.min(sheet.raw.width, sheet.raw.height) / 500);
   const labelFontSize = Math.max(12, Math.round(14 * strokeScale));
 
   return (
-    <div className="flex-1 flex flex-col min-h-0 min-w-0 bg-[#0f1115]">
+    <div className="flex-1 flex flex-col min-h-0 min-w-0 bg-[#161618]">
       {/* Sheet Overlay Toolbar */}
-      <div className="px-3 py-2 border-b border-[#262b35] bg-[#14171d] flex flex-wrap items-center justify-between gap-2 shrink-0">
+      <div className="px-3 py-2 border-b border-[#2b2b31] bg-[#1c1c20] flex flex-wrap items-center justify-between gap-2 shrink-0">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-xs text-slate-400 mr-1 hidden md:inline">
+          <span className="text-xs text-[#8e8e98] mr-1 hidden md:inline">
             {t.sheetToolbarHint}
           </span>
 
@@ -101,12 +100,12 @@ export function SheetOverlayView({
             id="btn-sheet-merge"
             disabled={validSelected.size < 2}
             onClick={handleMerge}
-            className="h-8 px-2.5 rounded-md bg-sky-500/20 border border-sky-400/40 text-sky-200 hover:bg-sky-500/30 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-medium inline-flex items-center gap-1.5 transition cursor-pointer"
+            className="h-8 px-2.5 rounded-md bg-[#4fa69c]/18 border border-[#4fa69c]/45 text-[#9fe2d9] hover:bg-[#4fa69c]/28 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-medium inline-flex items-center gap-1.5 transition cursor-pointer"
           >
             <Combine className="w-3.5 h-3.5" />
             <span>{t.mergeSelected}</span>
             {validSelected.size >= 2 && (
-              <span className="font-mono-num text-[11px] bg-sky-400/20 px-1 rounded">
+              <span className="font-mono-num text-[11px] bg-[#4fa69c]/25 px-1 rounded">
                 {validSelected.size}
               </span>
             )}
@@ -117,7 +116,7 @@ export function SheetOverlayView({
             id="btn-sheet-delete"
             disabled={validSelected.size === 0}
             onClick={handleDelete}
-            className="h-8 px-2.5 rounded-md bg-rose-500/15 border border-rose-400/35 text-rose-200 hover:bg-rose-500/25 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-medium inline-flex items-center gap-1.5 transition cursor-pointer"
+            className="h-8 px-2.5 rounded-md bg-rose-500/12 border border-rose-400/35 text-rose-200 hover:bg-rose-500/22 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-medium inline-flex items-center gap-1.5 transition cursor-pointer"
           >
             <Trash2 className="w-3.5 h-3.5" />
             <span>{t.deleteSelected}</span>
@@ -127,7 +126,7 @@ export function SheetOverlayView({
             <button
               type="button"
               onClick={() => setSelectedIds(new Set())}
-              className="h-8 px-2 rounded-md border border-[#2c3340] bg-[#1a1f28] text-slate-300 hover:text-white text-xs inline-flex items-center gap-1 cursor-pointer"
+              className="h-8 px-2 rounded-md border border-[#323239] bg-[#232328] text-[#c8c8d0] hover:text-white text-xs inline-flex items-center gap-1 cursor-pointer"
             >
               <Square className="w-3.5 h-3.5" />
               <span>{t.deselectAll}</span>
@@ -137,7 +136,7 @@ export function SheetOverlayView({
               <button
                 type="button"
                 onClick={() => setSelectedIds(new Set(activeBoxes.map((b) => b.id)))}
-                className="h-8 px-2 rounded-md border border-[#2c3340] bg-[#1a1f28] text-slate-300 hover:text-white text-xs inline-flex items-center gap-1 cursor-pointer"
+                className="h-8 px-2 rounded-md border border-[#323239] bg-[#232328] text-[#c8c8d0] hover:text-white text-xs inline-flex items-center gap-1 cursor-pointer"
               >
                 <CheckSquare className="w-3.5 h-3.5" />
                 <span>{t.selectAll}</span>
@@ -150,7 +149,7 @@ export function SheetOverlayView({
               type="button"
               id="btn-sheet-restore"
               onClick={onRestoreDeleted}
-              className="h-8 px-2.5 rounded-md border border-amber-500/35 bg-amber-500/10 text-amber-200 hover:bg-amber-500/20 text-xs inline-flex items-center gap-1 cursor-pointer"
+              className="h-8 px-2.5 rounded-md border border-amber-500/35 bg-amber-500/12 text-amber-200 hover:bg-amber-500/20 text-xs inline-flex items-center gap-1 cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>
@@ -162,7 +161,7 @@ export function SheetOverlayView({
 
         <div className="flex items-center gap-2">
           {/* Background Switcher */}
-          <div className="inline-flex rounded-md border border-[#2b313d] bg-[#0f1115] p-0.5">
+          <div className="inline-flex rounded-md border border-[#303037] bg-[#141416] p-0.5">
             {(
               [
                 ['checker', t.bgChecker],
@@ -176,8 +175,8 @@ export function SheetOverlayView({
                 onClick={() => onChangeBackground(bg)}
                 className={`px-2 py-1 rounded text-[11px] font-medium transition cursor-pointer ${
                   background === bg
-                    ? 'bg-[#252c38] text-sky-300'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'bg-[#2a2a31] text-[#e8e8ec]'
+                    : 'text-[#8c8c96] hover:text-[#d0d0d6]'
                 }`}
               >
                 {label}
@@ -186,14 +185,14 @@ export function SheetOverlayView({
           </div>
 
           {/* Zoom Controls */}
-          <div className="inline-flex items-center rounded-md border border-[#2b313d] bg-[#0f1115] p-0.5">
+          <div className="inline-flex items-center rounded-md border border-[#303037] bg-[#141416] p-0.5">
             <button
               type="button"
               onClick={() => {
                 setFitMode(false);
                 setZoom((z) => Math.max(0.2, +(z / 1.25).toFixed(2)));
               }}
-              className="w-7 h-7 flex items-center justify-center text-slate-300 hover:text-white cursor-pointer"
+              className="w-7 h-7 flex items-center justify-center text-[#c8c8d0] hover:text-white cursor-pointer"
               aria-label="Zoom out"
             >
               <ZoomOut className="w-3.5 h-3.5" />
@@ -205,7 +204,7 @@ export function SheetOverlayView({
                 setZoom(1);
               }}
               className={`px-2 h-7 text-[11px] font-mono-num rounded transition cursor-pointer ${
-                fitMode ? 'bg-[#252c38] text-sky-300' : 'text-slate-300 hover:text-white'
+                fitMode ? 'bg-[#2a2a31] text-[#e8e8ec]' : 'text-[#c8c8d0] hover:text-white'
               }`}
             >
               {fitMode ? t.zoomFit : `${Math.round(zoom * 100)}%`}
@@ -216,7 +215,7 @@ export function SheetOverlayView({
                 setFitMode(false);
                 setZoom((z) => Math.min(4, +(z * 1.25).toFixed(2)));
               }}
-              className="w-7 h-7 flex items-center justify-center text-slate-300 hover:text-white cursor-pointer"
+              className="w-7 h-7 flex items-center justify-center text-[#c8c8d0] hover:text-white cursor-pointer"
               aria-label="Zoom in"
             >
               <ZoomIn className="w-3.5 h-3.5" />
@@ -228,7 +227,7 @@ export function SheetOverlayView({
             type="button"
             id="btn-go-inspector"
             onClick={onGoToInspector}
-            className="h-8 px-3 rounded-md bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs inline-flex items-center gap-1.5 shadow-sm transition cursor-pointer"
+            className="h-8 px-3 rounded-md bg-[#4fa69c] hover:bg-[#5fb6ac] text-[#0c1816] font-semibold text-xs inline-flex items-center gap-1.5 shadow-sm transition cursor-pointer"
           >
             <Eye className="w-3.5 h-3.5" />
             <span>
@@ -239,9 +238,9 @@ export function SheetOverlayView({
       </div>
 
       {/* Sheet Viewport */}
-      <div className="flex-1 overflow-auto p-4 sm:p-6 flex items-center justify-center">
+      <div className="flex-1 overflow-auto p-4 sm:p-6 flex items-center justify-center bg-[#131315]">
         <div
-          className={`relative rounded-lg border border-[#2f3644] shadow-2xl overflow-hidden ${bgClass}`}
+          className={`relative rounded-lg border border-[#33333b] shadow-2xl overflow-hidden ${bgClass}`}
           style={
             fitMode
               ? {
@@ -290,9 +289,9 @@ export function SheetOverlayView({
                     y={y}
                     width={width}
                     height={height}
-                    fill={isSelected ? 'rgba(56, 189, 248, 0.24)' : 'rgba(56, 189, 248, 0.04)'}
-                    stroke={isSelected ? '#38bdf8' : '#34d399'}
-                    strokeWidth={isSelected ? 2.6 * strokeScale : 1.6 * strokeScale}
+                    fill={isSelected ? 'rgba(95, 182, 172, 0.22)' : 'rgba(95, 182, 172, 0.03)'}
+                    stroke={isSelected ? '#6ec2b7' : '#58b384'}
+                    strokeWidth={isSelected ? 2.6 * strokeScale : 1.5 * strokeScale}
                     strokeDasharray={isSelected ? undefined : `${6 * strokeScale} ${3 * strokeScale}`}
                   />
                   {/* Index Tag */}
@@ -302,14 +301,14 @@ export function SheetOverlayView({
                     width={badgeW}
                     height={badgeH}
                     rx={3 * strokeScale}
-                    fill={isSelected ? '#0ea5e9' : '#0f172a'}
+                    fill={isSelected ? '#55ab9f' : '#1b1b20'}
                     fillOpacity={0.92}
                   />
                   <text
                     x={x + badgeW / 2}
                     y={badgeY + badgeH * 0.72}
                     textAnchor="middle"
-                    fill={isSelected ? '#020617' : '#e2e8f0'}
+                    fill={isSelected ? '#0b1514' : '#e2e2e6'}
                     fontSize={labelFontSize}
                     fontWeight={700}
                     fontFamily="JetBrains Mono, monospace"
@@ -325,9 +324,9 @@ export function SheetOverlayView({
       </div>
 
       {/* Footer Info Strip */}
-      <div className="px-4 py-1.5 border-t border-[#262b35] bg-[#14171d] flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 shrink-0">
+      <div className="px-4 py-1.5 border-t border-[#2b2b31] bg-[#1c1c20] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#9898a2] shrink-0">
         <div className="flex items-center gap-3">
-          <span className="text-slate-200 font-medium truncate max-w-[220px]">
+          <span className="text-[#e2e2e6] font-medium truncate max-w-[220px]">
             {sheet.fileName}
           </span>
           <span className="font-mono-num">
@@ -345,11 +344,11 @@ export function SheetOverlayView({
             {activeBoxes.length} {t.propsCount}
           </span>
           {validSelected.size > 0 && (
-            <span className="text-sky-300">
+            <span className="text-[#7fd1c7]">
               {validSelected.size} {t.selectedCount}
             </span>
           )}
-          <span className="inline-flex items-center gap-1 text-slate-500">
+          <span className="inline-flex items-center gap-1 text-[#787882]">
             <Maximize2 className="w-3 h-3" />
             Row-Major Y-Overlap
           </span>

@@ -52,7 +52,6 @@ export function PropInspector({
     const el = viewportRef.current;
     if (!el) return;
     const updateSize = () => {
-      // Leave breathing room around the canvas box so Ground Line & Pivot marker stay comfortably visible
       setViewportSize({
         width: Math.max(120, el.clientWidth - 48),
         height: Math.max(120, el.clientHeight - 48),
@@ -66,8 +65,8 @@ export function PropInspector({
 
   if (!prop) {
     return (
-      <div className="flex-1 flex items-center justify-center p-8 text-center bg-[#0f1115]">
-        <p className="text-sm text-slate-400 max-w-sm">{t.inspectorEmpty}</p>
+      <div className="flex-1 flex items-center justify-center p-8 text-center bg-[#131315]">
+        <p className="text-sm text-[#8e8e98] max-w-sm">{t.inspectorEmpty}</p>
       </div>
     );
   }
@@ -77,8 +76,8 @@ export function PropInspector({
     background === 'checker'
       ? 'bg-checker'
       : background === 'dark'
-        ? 'bg-[#0b0d11]'
-        : 'bg-[#e6e9ef]';
+        ? 'bg-[#101012]'
+        : 'bg-[#e6e6e8]';
 
   const svgUnit = Math.max(1, Math.max(metrics.outputWidth, metrics.outputHeight) / 360);
   const resetView = () => {
@@ -96,12 +95,12 @@ export function PropInspector({
   const displayHeight = Math.max(1, Math.round(metrics.outputHeight * activeScale));
 
   return (
-    <div className="flex-1 flex flex-col min-h-0 min-w-0 bg-[#0f1115]">
+    <div className="flex-1 flex flex-col min-h-0 min-w-0 bg-[#131315]">
       {/* Inspector Toolbar */}
-      <div className="px-3 py-2 border-b border-[#262b35] bg-[#14171d] flex flex-wrap items-center justify-between gap-2 shrink-0">
+      <div className="px-3 py-2 border-b border-[#2b2b31] bg-[#1c1c20] flex flex-wrap items-center justify-between gap-2 shrink-0">
         <div className="flex flex-wrap items-center gap-1.5">
           {/* Background Switch */}
-          <div className="inline-flex rounded-md border border-[#2b313d] bg-[#0f1115] p-0.5">
+          <div className="inline-flex rounded-md border border-[#303037] bg-[#141416] p-0.5">
             {(
               [
                 ['checker', t.bgChecker],
@@ -116,8 +115,8 @@ export function PropInspector({
                 onClick={() => onChangeBackground(bg)}
                 className={`px-2 py-1 rounded text-[11px] font-medium transition cursor-pointer ${
                   background === bg
-                    ? 'bg-[#252c38] text-sky-300'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'bg-[#2a2a31] text-[#e8e8ec]'
+                    : 'text-[#8c8c96] hover:text-[#d0d0d6]'
                 }`}
               >
                 {label}
@@ -132,8 +131,8 @@ export function PropInspector({
             onClick={() => setShowBBox((v) => !v)}
             className={`h-7 px-2 rounded-md border text-[11px] font-medium inline-flex items-center gap-1 transition cursor-pointer ${
               showBBox
-                ? 'border-sky-400/50 bg-sky-500/15 text-sky-200'
-                : 'border-[#2b313d] bg-[#0f1115] text-slate-400 hover:text-slate-200'
+                ? 'border-[#60a5fa]/50 bg-[#60a5fa]/12 text-[#b8d8ff]'
+                : 'border-[#303037] bg-[#141416] text-[#8c8c96] hover:text-[#d0d0d6]'
             }`}
           >
             <SquareDashed className="w-3.5 h-3.5" />
@@ -146,8 +145,8 @@ export function PropInspector({
             onClick={() => setShowGround((v) => !v)}
             className={`h-7 px-2 rounded-md border text-[11px] font-medium inline-flex items-center gap-1 transition cursor-pointer ${
               showGround
-                ? 'border-emerald-400/50 bg-emerald-500/15 text-emerald-200'
-                : 'border-[#2b313d] bg-[#0f1115] text-slate-400 hover:text-slate-200'
+                ? 'border-[#4ade80]/45 bg-[#4ade80]/12 text-[#a7f3c2]'
+                : 'border-[#303037] bg-[#141416] text-[#8c8c96] hover:text-[#d0d0d6]'
             }`}
           >
             <Minus className="w-3.5 h-3.5" />
@@ -160,8 +159,8 @@ export function PropInspector({
             onClick={() => setShowPivot((v) => !v)}
             className={`h-7 px-2 rounded-md border text-[11px] font-medium inline-flex items-center gap-1 transition cursor-pointer ${
               showPivot
-                ? 'border-rose-400/50 bg-rose-500/15 text-rose-200'
-                : 'border-[#2b313d] bg-[#0f1115] text-slate-400 hover:text-slate-200'
+                ? 'border-rose-400/50 bg-rose-500/12 text-rose-200'
+                : 'border-[#303037] bg-[#141416] text-[#8c8c96] hover:text-[#d0d0d6]'
             }`}
           >
             <Crosshair className="w-3.5 h-3.5" />
@@ -171,14 +170,14 @@ export function PropInspector({
 
         {/* Zoom + Single Actions */}
         <div className="flex items-center gap-1.5">
-          <div className="inline-flex items-center rounded-md border border-[#2b313d] bg-[#0f1115] p-0.5">
+          <div className="inline-flex items-center rounded-md border border-[#303037] bg-[#141416] p-0.5">
             <button
               type="button"
               onClick={() => {
                 setFitMode(false);
                 setZoom((z) => Math.max(0.25, +((fitMode ? fitScale : z) / 1.25).toFixed(2)));
               }}
-              className="w-7 h-7 flex items-center justify-center text-slate-300 hover:text-white cursor-pointer"
+              className="w-7 h-7 flex items-center justify-center text-[#c8c8d0] hover:text-white cursor-pointer"
               aria-label="Zoom out"
             >
               <ZoomOut className="w-3.5 h-3.5" />
@@ -187,7 +186,7 @@ export function PropInspector({
               type="button"
               onClick={resetView}
               className={`px-2 h-7 text-[11px] font-mono-num rounded transition cursor-pointer ${
-                fitMode ? 'bg-[#252c38] text-sky-300' : 'text-slate-300 hover:text-white'
+                fitMode ? 'bg-[#2a2a31] text-[#e8e8ec]' : 'text-[#c8c8d0] hover:text-white'
               }`}
             >
               {fitMode ? t.zoomFit : `${Math.round(zoom * 100)}%`}
@@ -199,7 +198,7 @@ export function PropInspector({
                 setZoom(1);
                 setPan({ x: 0, y: 0 });
               }}
-              className="px-2 h-7 text-[11px] font-mono-num text-slate-400 hover:text-white cursor-pointer"
+              className="px-2 h-7 text-[11px] font-mono-num text-[#8c8c96] hover:text-white cursor-pointer"
             >
               {t.zoom100}
             </button>
@@ -209,7 +208,7 @@ export function PropInspector({
                 setFitMode(false);
                 setZoom((z) => Math.min(8, +((fitMode ? fitScale : z) * 1.25).toFixed(2)));
               }}
-              className="w-7 h-7 flex items-center justify-center text-slate-300 hover:text-white cursor-pointer"
+              className="w-7 h-7 flex items-center justify-center text-[#c8c8d0] hover:text-white cursor-pointer"
               aria-label="Zoom in"
             >
               <ZoomIn className="w-3.5 h-3.5" />
@@ -220,9 +219,9 @@ export function PropInspector({
             type="button"
             id="btn-inspector-download"
             onClick={() => onDownloadSingle(prop)}
-            className="h-8 px-2.5 rounded-md border border-[#323a48] bg-[#1c222d] hover:bg-[#262e3c] text-slate-100 text-xs font-medium inline-flex items-center gap-1.5 transition cursor-pointer"
+            className="h-8 px-2.5 rounded-md border border-[#35353d] bg-[#232328] hover:bg-[#2b2b32] text-[#e2e2e6] text-xs font-medium inline-flex items-center gap-1.5 transition cursor-pointer"
           >
-            <Download className="w-3.5 h-3.5 text-sky-400" />
+            <Download className="w-3.5 h-3.5 text-[#6ec2b7]" />
             <span className="hidden sm:inline">{t.downloadPng}</span>
           </button>
 
@@ -230,7 +229,7 @@ export function PropInspector({
             type="button"
             id="btn-inspector-delete"
             onClick={() => onDeleteProp(prop.id)}
-            className="h-8 w-8 rounded-md border border-[#323a48] bg-[#1c222d] hover:bg-rose-500/20 hover:border-rose-400/40 text-slate-300 hover:text-rose-200 flex items-center justify-center transition cursor-pointer"
+            className="h-8 w-8 rounded-md border border-[#35353d] bg-[#232328] hover:bg-rose-500/20 hover:border-rose-400/40 text-[#b8b8c2] hover:text-rose-200 flex items-center justify-center transition cursor-pointer"
             title={t.deleteProp}
             aria-label={t.deleteProp}
           >
@@ -242,7 +241,7 @@ export function PropInspector({
       {/* Overflow Warning Banner */}
       {metrics.isOverflowing && (
         <div className="px-4 py-2 bg-amber-500/15 border-b border-amber-500/30 text-amber-200 text-xs flex items-center gap-2 shrink-0">
-          <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
+          <AlertTriangle className="w-4 h-4 text-amber-300 shrink-0" />
           <span>{t.overflowWarning}</span>
         </div>
       )}
@@ -250,7 +249,7 @@ export function PropInspector({
       {/* Main Zoom/Pan Canvas Viewport */}
       <div
         ref={viewportRef}
-        className="flex-1 relative overflow-hidden flex items-center justify-center p-6 select-none cursor-grab active:cursor-grabbing"
+        className="flex-1 relative overflow-hidden flex items-center justify-center p-6 select-none cursor-grab active:cursor-grabbing bg-[#131315]"
         style={{ touchAction: 'none' }}
         onWheel={(e) => {
           e.preventDefault();
@@ -291,7 +290,7 @@ export function PropInspector({
           }}
         >
           <div
-            className={`relative border border-[#3a4252] shadow-2xl ${bgClass}`}
+            className={`relative border border-[#3a3a42] shadow-2xl ${bgClass}`}
             style={{
               width: `${displayWidth}px`,
               height: `${displayHeight}px`,
@@ -319,20 +318,20 @@ export function PropInspector({
                   width={metrics.contentBBox.width}
                   height={metrics.contentBBox.height}
                   fill="none"
-                  stroke="#38bdf8"
+                  stroke="#60a5fa"
                   strokeWidth={1.3 * svgUnit}
                   strokeDasharray={`${5 * svgUnit} ${3 * svgUnit}`}
                 />
               )}
 
-              {/* Center X Guide Line (subtle vertical axis through Pivot X) */}
+              {/* Center X Guide Line */}
               {showPivot && (
                 <line
                   x1={metrics.pivotX}
                   y1={0}
                   x2={metrics.pivotX}
                   y2={metrics.outputHeight}
-                  stroke="rgba(239, 68, 68, 0.32)"
+                  stroke="rgba(239, 68, 68, 0.34)"
                   strokeWidth={1 * svgUnit}
                   strokeDasharray={`${4 * svgUnit} ${4 * svgUnit}`}
                 />
@@ -345,7 +344,7 @@ export function PropInspector({
                   y1={metrics.groundLineY}
                   x2={metrics.outputWidth + 12 * svgUnit}
                   y2={metrics.groundLineY}
-                  stroke="#34d399"
+                  stroke="#4ade80"
                   strokeWidth={2 * svgUnit}
                 />
               )}
@@ -393,32 +392,32 @@ export function PropInspector({
       </div>
 
       {/* Numeric Unity Inspector Status Bar */}
-      <div className="px-4 py-2 border-t border-[#262b35] bg-[#14171d] flex flex-wrap items-center justify-between gap-x-5 gap-y-1 text-[11px] shrink-0">
-        <span className="font-mono-num font-semibold text-slate-100 truncate max-w-[240px]">
+      <div className="px-4 py-2 border-t border-[#2b2b31] bg-[#1c1c20] flex flex-wrap items-center justify-between gap-x-5 gap-y-1 text-[11px] shrink-0">
+        <span className="font-mono-num font-semibold text-[#e6e6ea] truncate max-w-[240px]">
           {prop.displayName}.png
         </span>
 
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono-num">
-          <span className="text-slate-400">
+          <span className="text-[#9898a2]">
             {t.outputSizeLabel}:{' '}
-            <strong className="text-slate-100">
+            <strong className="text-[#e6e6ea]">
               {metrics.outputWidth} × {metrics.outputHeight}
             </strong>
             {metrics.outputWidth % 4 === 0 && metrics.outputHeight % 4 === 0 && (
-              <span className="ml-1.5 px-1 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px]">
+              <span className="ml-1.5 px-1 py-0.5 rounded bg-[#4ade80]/12 text-[#6cc494] text-[10px]">
                 ÷4
               </span>
             )}
           </span>
 
-          <span className="text-slate-400">
+          <span className="text-[#9898a2]">
             {t.trimmedSizeLabel}:{' '}
-            <strong className="text-slate-200">
+            <strong className="text-[#dcdce0]">
               {metrics.trimWidth} × {metrics.trimHeight}
             </strong>
           </span>
 
-          <span className="text-slate-400">
+          <span className="text-[#9898a2]">
             {t.unityPivotLabel}:{' '}
             <strong className="text-rose-300">
               ({metrics.unityPivotX.toFixed(3)}, {metrics.unityPivotY.toFixed(3)})

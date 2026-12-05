@@ -508,7 +508,7 @@ export default function App() {
   const hasCustomNameLocks = Object.keys(nameOverrides).length > 0;
 
   return (
-    <div className="h-full w-full flex flex-col bg-[#0f1115] text-[#e6e9ef] overflow-hidden">
+    <div className="h-full w-full flex flex-col bg-[#161618] text-[#e2e2e6] overflow-hidden">
       <HeaderBar
         t={t}
         lang={lang}
@@ -528,14 +528,14 @@ export default function App() {
 
       {/* Mobile Sheet/Inspector Switcher Strip */}
       {mode === 'sheet' && sheetAsset && (
-        <div className="sm:hidden px-3 py-1.5 border-b border-[#262b35] bg-[#14171d] flex items-center gap-1.5 shrink-0">
+        <div className="sm:hidden px-3 py-1.5 border-b border-[#2b2b31] bg-[#1c1c20] flex items-center gap-1.5 shrink-0">
           <button
             type="button"
             onClick={() => setView('sheet')}
             className={`flex-1 py-1.5 rounded-md text-xs font-medium inline-flex items-center justify-center gap-1.5 ${
               view === 'sheet'
-                ? 'bg-sky-500/20 text-sky-300 border border-sky-400/40'
-                : 'bg-[#1a1f28] text-slate-400 border border-transparent'
+                ? 'bg-[#4fa69c]/18 text-[#92dcd3] border border-[#4fa69c]/45'
+                : 'bg-[#232328] text-[#9898a2] border border-transparent'
             }`}
           >
             <Scissors className="w-3.5 h-3.5" />
@@ -546,8 +546,8 @@ export default function App() {
             onClick={() => setView('inspector')}
             className={`flex-1 py-1.5 rounded-md text-xs font-medium inline-flex items-center justify-center gap-1.5 ${
               view === 'inspector'
-                ? 'bg-sky-500/20 text-sky-300 border border-sky-400/40'
-                : 'bg-[#1a1f28] text-slate-400 border border-transparent'
+                ? 'bg-[#4fa69c]/18 text-[#92dcd3] border border-[#4fa69c]/45'
+                : 'bg-[#232328] text-[#9898a2] border border-transparent'
             }`}
           >
             <Eye className="w-3.5 h-3.5" />
