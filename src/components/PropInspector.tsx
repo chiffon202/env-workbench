@@ -290,7 +290,7 @@ export function PropInspector({
           }}
         >
           <div
-            className={`relative border border-[#3a3a42] shadow-2xl ${bgClass}`}
+            className={`relative ring-1 ring-[#3a3a42] shadow-2xl ${bgClass}`}
             style={{
               width: `${displayWidth}px`,
               height: `${displayHeight}px`,
